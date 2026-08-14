@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8a5a2f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Brújula</title>
+<style>
+  body {
+    margin: 0; padding: 24px; background: #efe5d6;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    display: flex; justify-content: center; min-height: 100vh; box-sizing: border-box;
+  }
+  .card {
+    width: 100%; max-width: 420px; position: relative; overflow: hidden;
+    border-radius: 16px; border: 1px solid #d4bfa0; padding: 24px;
+    background: linear-gradient(135deg, #f5ebe0 0%, #e8dcc8 100%);
+  }
+  .header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 2px; }
+  h1 { margin: 0; font-size: 22px; font-weight: 700; color: #6b4226; }
+  .day { font-size: 12px; color: #8a6d4f; }
+  .date { margin: 0 0 18px; font-size: 15px; color: #8a6d4f; }
+  .row { display: flex; gap: 10px; margin-bottom: 14px; }
+  .box { flex: 1; background: #fffaf2ee; border-radius: 10px; border: 1px solid #e2cfae; padding: 13px 16px; }
+  .box.full { flex: none; width: 100%; margin-bottom: 12px; box-sizing: border-box; }
+  .label { font-size: 11px; color: #a17c4f; margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .big { font-size: 19px; font-weight: 700; margin: 0; color: #6b4226; }
+  .small { font-size: 11px; color: #a17c4f; margin: 4px 0 0; }
+  .body-text { font-size: 14px; color: #6b4226; margin: 0 0 4px; }
+  .placeholder-note {
+    margin-top: 16px; padding: 12px; background: #f7e2a0; border: 1px solid #d9b94a;
+    border-radius: 10px; font-size: 12px; color: #6b5416; text-align: center;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <h1>🧭 Brújula</h1>
+      <span class="day" id="dayName"></span>
+    </div>
+    <p class="date" id="dateStr"></p>
+
+    <div class="row">
+      <div class="box">
+        <p class="label">Clima</p>
+        <p class="body-text">Pedile a Claude "corré Brújula" para el dato de hoy.</p>
+      </div>
+      <div class="box">
+        <p class="label">Luna</p>
+        <p class="body-text">—</p>
+      </div>
+    </div>
+
+    <div class="box full">
+      <p class="label">📅 Agenda</p>
+      <p class="body-text">Este es un prototipo instalable — todavía no está conectado a tu Calendar en vivo.</p>
+    </div>
+
+    <div class="box full" style="margin-bottom:0;">
+      <p class="label">🏠 Alquileres</p>
+      <p class="body-text">Próximo hito: 31/8 · cierre y facturación de agosto</p>
+    </div>
+
+    <div class="placeholder-note">
+      ⚠️ Prototipo: se instala y abre como app, pero por ahora no trae datos en vivo. Eso es el próximo paso.
+    </div>
+  </div>
+
+  <script>
+    const days = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+    const months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    const now = new Date();
+    document.getElementById('dayName').textContent = days[now.getDay()];
+    document.getElementById('dateStr').textContent = `${now.getDate()} de ${months[now.getMonth()]}, ${now.getFullYear()}`;
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</body>
+</html>
